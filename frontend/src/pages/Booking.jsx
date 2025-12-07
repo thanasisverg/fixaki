@@ -1,0 +1,4 @@
+import {useState} from 'react';import {useParams,useNavigate} from 'react-router-dom';
+export default function Booking(){const {techId}=useParams();const [date,setDate]=useState('');const [time,setTime]=useState('');const nav=useNavigate();const user=JSON.parse(localStorage.getItem('user')||'null');
+const submit=async e=>{e.preventDefault(); if(!user){alert('Login first'); return;} await fetch('http://localhost:4000/bookings',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+localStorage.getItem('token')},body:JSON.stringify({userId:user._id,technicianId:techId,date,time})}); nav('/dashboard');};
+return (<div style={{padding:20}}><h2>Booking</h2><form onSubmit={submit}><input type='date' onChange={e=>setDate(e.target.value)}/><input type='time' onChange={e=>setTime(e.target.value)}/><button>Book</button></form></div>)}

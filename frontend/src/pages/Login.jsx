@@ -1,0 +1,4 @@
+import {useState} from 'react';import {useNavigate} from 'react-router-dom';
+export default function Login(){const [email,setEmail]=useState('');const [password,setPassword]=useState('');const nav=useNavigate();
+const submit=async e=>{e.preventDefault(); const res=await fetch('http://localhost:4000/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})}); const data=await res.json(); if(data.token){localStorage.setItem('token',data.token); localStorage.setItem('user',JSON.stringify(data)); nav('/');} };
+return (<div style={{padding:20}}><h2>Login</h2><form onSubmit={submit}><input placeholder='Email' value={email} onChange={e=>setEmail(e.target.value)}/><br/><input placeholder='Password' type='password' value={password} onChange={e=>setPassword(e.target.value)}/><br/><button>Login</button></form></div>)}

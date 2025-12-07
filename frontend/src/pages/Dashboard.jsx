@@ -1,0 +1,3 @@
+import {useEffect,useState} from 'react';
+export default function Dashboard(){const [bookings,setBookings]=useState([]);const user=JSON.parse(localStorage.getItem('user')||'null');
+useEffect(()=>{if(user)fetch('http://localhost:4000/bookings/user/'+user._id,{headers:{'Authorization':'Bearer '+localStorage.getItem('token')}}).then(r=>r.json()).then(d=>setBookings(d))},[]);return (<div style={{padding:20}}><h2>My Bookings</h2>{bookings.map(b=>(<div key={b._id} style={{background:'#fff',padding:12,margin:8}}><p>Tech:{b.technicianId?.userId?.name}</p><p>{b.date} {b.time}</p><p>{b.status}</p></div>))}</div>)}

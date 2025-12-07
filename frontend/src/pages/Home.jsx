@@ -1,0 +1,1 @@
+export default function Home(){return <div style={{padding:20}}> <h1>Fixaki</h1><p>Welcome to Fixaki</p></div>}

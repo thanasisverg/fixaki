@@ -1,0 +1,2 @@
+import {useEffect,useState} from 'react';import {Link} from 'react-router-dom';
+export default function Technicians(){const [list,setList]=useState([]);useEffect(()=>{fetch('http://localhost:4000/technicians').then(r=>r.json()).then(d=>setList(d))},[]);return (<div style={{padding:20}}>{list.map(t=>(<div key={t._id} style={{background:'#fff',padding:12,margin:8}}><h3>{t.userId?.name}</h3><p>{t.specialty}</p><Link to={'/technician/'+t._id}>View</Link></div>))}</div>)}

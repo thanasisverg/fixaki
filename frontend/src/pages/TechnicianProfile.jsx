@@ -1,0 +1,2 @@
+import {useEffect,useState} from 'react';import {useParams,Link} from 'react-router-dom';
+export default function TechnicianProfile(){const {id}=useParams();const [t,setT]=useState(null);useEffect(()=>{fetch('http://localhost:4000/technicians/'+id).then(r=>r.json()).then(d=>setT(d))},[id]);if(!t) return <div>Loading...</div>; return (<div style={{padding:20}}><h2>{t.userId?.name}</h2><p>{t.specialty}</p><p>{t.description}</p><Link to={'/booking/'+t._id}>Book</Link></div>)}

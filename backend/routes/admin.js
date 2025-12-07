@@ -1,0 +1,11 @@
+import express from 'express';
+import Technician from '../models/Technician.js';
+import User from '../models/User.js';
+import Booking from '../models/Booking.js';
+import { protect, adminOnly } from '../middleware/auth.js';
+const router = express.Router();
+router.put('/technician/:id/approve', protect, adminOnly, async (req,res)=>{ const t = await Technician.findByIdAndUpdate(req.params.id,{approved:true},{new:true}); res.json(t); });
+router.delete('/technician/:id', protect, adminOnly, async (req,res)=>{ await Technician.findByIdAndDelete(req.params.id); res.json({message:'deleted'}); });
+router.get('/users', protect, adminOnly, async (req,res)=>{ const users = await User.find().select('-password'); res.json(users); });
+router.get('/bookings', protect, adminOnly, async (req,res)=>{ const bs = await Booking.find().populate('userId technicianId'); res.json(bs); });
+export default router;
